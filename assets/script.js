@@ -4,17 +4,25 @@ const products = [
     { id: 3, name: "Boné Streetwear", price: "R$ 159", category: "Accessories", image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&q=80&w=400" },
     { id: 4, name: "Calça Cargo Tech", price: "R$ 499", category: "Apparel", image: "https://images.unsplash.com/photo-1511794322962-129ddbd0af38?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?auto=format&fit=crop&q=80&w=400"},
 ]
+
 function createFavoriteManager() {
-    let favorites = new Set();
+    const saved = JSON.parse(localStorage.getItem('store_favs')) || [];
+    let favorites = new Set(saved); 
+
+    const saveToDisk = () => {
+        localStorage.setItem('store_favs', JSON.stringify(Array.from(favorites)));
+    };
 
     return {
         add(id) {
             favorites.add(id);
-            console.log(`Produto ${id} adicionado.`);
+            saveToDisk();
+            console.log(`Produto ${id} salvo no LocalStorage.`);
         },
         remove(id) {
             favorites.delete(id);
-            console.log(`Produto ${id} removido.`);
+            saveToDisk();
+            console.log(`Produto ${id} removido do LocalStorage.`);
         },
         has(id) {
             return favorites.has(id);
